@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomCanvas — Your Personal Space Designer</title>
+<meta name="description" content="RoomCanvas is a free 2D interior design studio. Plan rooms to the centimetre, arrange furniture, restyle walls and floors, then export your plan — all in your browser.">
+<meta name="theme-color" content="#101312">
+<meta property="og:title" content="RoomCanvas — Your Personal Space Designer">
+<meta property="og:description" content="Design your space, imagine your life. A precise, private 2D room planner that runs entirely in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/global.css">
+<link rel="stylesheet" href="styles/landing.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="landing">
+  <!-- ===================== Navbar ===================== -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="RoomCanvas home">
+        <span class="brand-mark"><i data-icon="frame" data-size="20"></i></span>
+        <span class="brand-text">
+          <span class="brand-name">RoomCanvas</span>
+          <span class="brand-sub">Space Designer</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" data-tip="Light theme" aria-label="Switch to light theme">
+          <i data-icon="moon" data-size="18" data-class="icon-moon"></i>
+          <i data-icon="sun" data-size="18" data-class="icon-sun"></i>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="dashboard.html">Dashboard</a>
+        <a class="btn btn-primary btn-sm" href="editor.html">
+          <i data-icon="wand" data-size="16"></i><span>Start designing</span>
+        </a>
+        <button class="btn-icon btn-ghost nav-burger" data-nav-toggle type="button"
+                aria-label="Open menu" aria-expanded="false">
+          <i data-icon="menu" data-size="20"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-mobile">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a class="btn btn-primary" href="editor.html"><i data-icon="wand" data-size="16"></i><span>Start designing</span></a>
+  </div>
+
+  <main id="main">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="hero-badge">
+            <span class="badge badge-accent">New</span>
+            <b>2D studio</b> — plan a whole room in minutes
+          </span>
+          <h1>
+            <span class="line">Design Your Space.</span>
+            <span class="line gradient-text">Imagine Your Life.</span>
+          </h1>
+          <p class="hero-lede">
+            RoomCanvas is a precise, private 2D room planner that runs entirely in your browser.
+            Place furniture to the centimetre, restyle walls and floors, and see exactly how a
+            layout will feel before you commit.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="editor.html">
+              <i data-icon="wand" data-size="18"></i><span>Open the studio</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#gallery">
+              <i data-icon="image" data-size="18"></i><span>See example rooms</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item"><strong>22</strong><span>Furniture pieces</span></div>
+            <div class="hero-meta-item"><strong>8</strong><span>Room templates</span></div>
+            <div class="hero-meta-item"><strong>100%</strong><span>Private &amp; offline</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="2">
+          <div class="float-card float-card-a">
+            <span class="fc-icon"><i data-icon="ruler" data-size="18"></i></span>
+            <span><strong>Exact dimensions</strong><span>Work in centimetres</span></span>
+          </div>
+          <div class="float-card float-card-b">
+            <span class="fc-icon"><i data-icon="download" data-size="18"></i></span>
+            <span><strong>Export a plan</strong><span>PNG, in one click</span></span>
+          </div>
+
+          <div class="studio" aria-hidden="true">
+            <div class="studio-bar">
+              <span class="studio-dots"><i></i><i></i><i></i></span>
+              <span class="studio-title">modern-living.rc</span>
+              <span class="badge badge-accent">Auto-saved</span>
+            </div>
+            <div class="studio-body">
+              <div class="studio-side">
+                <div class="studio-tool is-active"><span class="sw"></span>Furniture</div>
+                <div class="studio-tool"><span class="sw"></span>Decor</div>
+                <div class="studio-tool"><span class="sw"></span>Walls</div>
+                <div class="studio-tool"><span class="sw"></span>Layouts</div>
+                <div class="sk-line" style="margin-top:8px"></div>
+                <div class="sk-line" style="width:72%"></div>
+                <div class="sk-line" style="width:86%"></div>
+              </div>
+              <div class="studio-canvas" id="hero-scene">
+                <div class="studio-float">
+                  <div class="row">Objects <b>10</b></div>
+                  <div class="row">Floor area <b>24.6 m&sup2;</b></div>
+                  <div class="row">Zoom <b>100%</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Trust strip ===================== -->
+    <div class="strip">
+      <div class="container strip-inner">
+        <span class="strip-item"><i data-icon="lock" data-size="17"></i>Runs 100% in your browser</span>
+        <span class="strip-item"><i data-icon="user" data-size="17"></i>No account, no sign-up</span>
+        <span class="strip-item"><i data-icon="sofa" data-size="17"></i>22 hand-drawn furniture pieces</span>
+        <span class="strip-item"><i data-icon="printer" data-size="17"></i>Export PNG &amp; print-ready plans</span>
+      </div>
+    </div>
+
+    <!-- ===================== Features ===================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow"><i data-icon="sparkles" data-size="14"></i>Everything you need</span>
+          <h2>Professional tools, none of the learning curve</h2>
+          <p>RoomCanvas keeps the essentials of an interior design suite and strips away the clutter, so you can focus on the layout itself.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="feature-icon"><i data-icon="ruler" data-size="22"></i></span>
+            <h3>Design in true centimetres</h3>
+            <p>Set exact room dimensions, resize any piece by the number, and nudge items with the arrow keys. No guesswork, no estimating.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="1">
+            <span class="feature-icon"><i data-icon="move" data-size="22"></i></span>
+            <h3>Drag, drop, done</h3>
+            <p>Pull furniture from the library straight onto the canvas. Select, rotate, duplicate and layer everything with a single click.</p>
+          </article>
+
+          <article class="feature reveal" data-delay="2">
+            <span class="feature-icon"><i data-icon="palette" data-size="22"></i></span>
+            <h3>Restyle walls &amp; floors</h3>
+            <p>Swap wall colours and textures, choose from eight floor patterns, and recolour any furniture piece to match your palette.</p>
+          </article>
+
+          <article class="feature feature-wide reveal">
+            <div>
+              <span class="feature-icon"><i data-icon="undo" data-size="22"></i></span>
+              <h3>Undo anything, without fear</h3>
+              <p>Every change is captured as a snapshot. Step back and forward through your whole design history, or open the compare view to see how far the room has come.</p>
+            </div>
+            <div class="feature-visual" id="feature-swatches" aria-hidden="true"></div>
+          </article>
+
+          <article class="feature reveal" data-delay="1">
+            <span class="feature-icon"><i data-icon="save" data-size="22"></i></span>
+            <h3>Save locally, export freely</h3>
+            <p>Work is stored in your own browser and saved as you go. Export a crisp PNG, print the plan, or back everything up as a JSON file.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== How it works ===================== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow"><i data-icon="bulb" data-size="14"></i>How it works</span>
+          <h2>From empty room to finished plan</h2>
+          <p>Three steps stand between a blank canvas and a layout you can act on.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-num">1</span>
+            <h3>Shape your room</h3>
+            <p>Enter the width and height in centimetres, pick a shape, and choose a starting template if you would rather not begin from scratch.</p>
+            <span class="step-line" aria-hidden="true"></span>
+          </article>
+          <article class="step reveal" data-delay="1">
+            <span class="step-num">2</span>
+            <h3>Arrange your furniture</h3>
+            <p>Drag pieces onto the canvas, then move, resize, rotate and recolour them. Snap-to-grid keeps everything aligned and tidy.</p>
+            <span class="step-line" aria-hidden="true"></span>
+          </article>
+          <article class="step reveal" data-delay="2">
+            <span class="step-num">3</span>
+            <h3>Save &amp; share your plan</h3>7
+            <p>Preview the room, compare it with where you started, then export a PNG or print it to bring to a shop or share with a client.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Gallery ===================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow"><i data-icon="frame" data-size="14"></i>Made in RoomCanvas</span>
+          <h2>Layouts you can start from today</h2>
+          <p>Every room below is drawn as vector art inside the app. Open the studio and the same scenes are ready as one-click templates.</p>
+        </div>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Reviews ===================== -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow"><i data-icon="star" data-size="14"></i>Loved by planners</span>
+          <h2>People who stopped guessing</h2>
+          <p>Homeowners, designers and students use RoomCanvas to test ideas before spending a penny.</p>
+        </div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Final CTA ===================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="eyebrow"><i data-icon="rocket" data-size="14"></i>Ready when you are</span>
+          <h2>Your room is waiting to be designed</h2>
+          <p>Open the studio and start placing furniture in seconds. Nothing to install, nothing to sign up for, and your work never leaves this browser.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="editor.html">
+              <i data-icon="wand" data-size="18"></i><span>Start designing free</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="dashboard.html">
+              <i data-icon="dashboard" data-size="18"></i><span>Open my dashboard</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="RoomCanvas home">
+            <span class="brand-mark"><i data-icon="frame" data-size="20"></i></span>
+            <span class="brand-text">
+              <span class="brand-name">RoomCanvas</span>
+              <span class="brand-sub">Space Designer</span>
+            </span>
+          </a>
+          <p>A calm, precise 2D interior design tool. Everything runs locally in your browser — no accounts, no tracking, no uploads.</p>
+          <a class="btn btn-soft btn-sm" href="editor.html">
+            <i data-icon="wand" data-size="16"></i><span>Open the studio</span>
+          </a>
+        </div>
+
+        <div>
+          <h4>Product</h4>
+          <nav class="footer-links" aria-label="Product">
+            <a href="#features">Features</a>
+            <a href="#gallery">Gallery</a>
+            <a href="editor.html">Editor</a>
+            <a href="dashboard.html">Dashboard</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <nav class="footer-links" aria-label="Explore">
+            <a href="#how">How it works</a>
+            <a href="#reviews">Reviews</a>
+            <a href="dashboard.html#templates">Templates</a>
+            <a href="dashboard.html#inspiration">Inspiration</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4>Good to know</h4>
+          <nav class="footer-links" aria-label="Good to know">
+            <a href="#features">Stored in your browser</a>
+            <a href="#how">Works offline</a>
+            <a href="#gallery">Export as PNG</a>
+            <a href="#top">Back to top</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> RoomCanvas. Built with HTML, CSS and vanilla JavaScript.</span>
+        <span class="socials" id="socials"></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var hero = document.getElementById('hero-scene');
+  if (hero && typeof rcRoomScene === 'function') {
+    hero.insertAdjacentHTML('afterbegin', rcRoomScene({
+      id: 'hero-scene-1', title: 'Modern living room',
+      wallA: '#2C3A33', wallB: '#1D2621', floor: '#C0A17C',
+      accent: '#9CC49B', wood: '#8A6A4F', kind: 'living'
+    }));
+  }
+
+  var gal = document.getElementById('gallery-grid');
+  if (gal && typeof RC_SCENES !== 'undefined') {
+    var sizes = ['gal-a', 'gal-b', 'gal-c', 'gal-d', 'gal-e'];
+    gal.innerHTML = RC_SCENES.slice(0, 5).map(function (s, i) {
+      return '<div class="gal-item ' + sizes[i] + ' reveal" data-delay="' + ((i % 3) + 1) + '">' +
+        rcRoomScene(s.cfg) +
+        '<div class="gal-cap"><span><strong>' + RC.escapeHtml(s.title) + '</strong>' +
+        '<span>' + RC.escapeHtml(s.sub) + '</span></span>' +
+        '<span class="badge">' + RC.escapeHtml(s.tags[0]) + '</span></div></div>';
+    }).join('');
+  }
+
+  var quotes = document.getElementById('quotes');
+  if (quotes && typeof RC_TESTIMONIALS !== 'undefined') {
+    quotes.innerHTML = RC_TESTIMONIALS.map(function (t, i) {
+      var stars = '';
+      for (var s = 0; s < 5; s++) stars += rcIcon('star', 14);
+      return '<div class="quote reveal" data-delay="' + (i + 1) + '">' +
+        '<span class="quote-mark">' + rcIcon('quote', 26) + '</span>' +
+        '<p>' + RC.escapeHtml(t.quote) + '</p>' +
+        '<div class="quote-who">' +
+        '<span class="avatar">' + RC.escapeHtml(t.initials) + '</span>' +
+        '<span><strong>' + RC.escapeHtml(t.name) + '</strong>' +
+        '<span>' + RC.escapeHtml(t.role) + '</span></span>' +
+        '<span class="stars" style="margin-left:auto">' + stars + '</span>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  var sw = document.getElementById('feature-swatches');
+  if (sw && typeof RC_PALETTES !== 'undefined') {
+    sw.innerHTML = RC_PALETTES.furniture.map(function (c) {
+      return '<span style="display:block;height:26px;border-radius:8px;background:' + c +
+        ';border:1px solid rgba(255,255,255,.09)"></span>';
+    }).join('');
+    sw.style.display = 'grid';
+    sw.style.gridTemplateColumns = 'repeat(4, 1fr)';
+    sw.style.gap = '8px';
+  }
+
+  var socials = document.getElementById('socials');
+  if (socials) {
+    var links = [
+      { icon: 'github', label: 'GitHub' },
+      { icon: 'twitter', label: 'X' },
+      { icon: 'dribbble', label: 'Dribbble' }
+    ];
+    socials.innerHTML = links.map(function (l) {
+      return '<button type="button" class="social-demo" data-social="' + l.label +
+        '" aria-label="' + l.label + ' (demo link)">' + rcIcon(l.icon, 17) + '</button>';
+    }).join('');
+    socials.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-social]');
+      if (!b) return;
+      RC.toast({ type: 'info', title: b.getAttribute('data-social') + ' link',
+        message: 'This is a portfolio demo, so external links are illustrative.', duration: 2600 });
+    });
+    /* Match the .socials anchor styling for the demo buttons. */
+    socials.querySelectorAll('button').forEach(function (b) {
+      b.style.cssText = 'width:34px;height:34px;border-radius:9px;display:grid;place-items:center;' +
+        'border:1px solid var(--border);color:var(--muted);background:var(--bg);transition:all .22s';
+    });
+  }
+
+  RC.initReveal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio · RoomCanvas</title>
+<meta name="description" content="The RoomCanvas 2D design studio — arrange furniture, style walls and floors, and export your room plan.">
+<meta name="theme-color" content="#101312">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/global.css">
+<link rel="stylesheet" href="styles/editor.css">
+</head>
+<body>
+<a class="skip-link" href="#room-svg">Skip to the canvas</a>
+
+<div class="editor">
+  <!-- ===================== Top toolbar ===================== -->
+  <header class="ed-top">
+    <a class="brand" href="index.html" aria-label="RoomCanvas home" data-tip="RoomCanvas home">
+      <span class="brand-mark"><i data-icon="frame" data-size="18"></i></span>
+    </a>
+    <a class="btn-icon btn-quiet" href="dashboard.html" data-act="back" data-tip="Back to dashboard" aria-label="Back to dashboard">
+      <i data-icon="arrow-left" data-size="18"></i>
+    </a>
+    <div class="project-name">
+      <input id="project-name-input" type="text" maxlength="60" value="New Room" aria-label="Design name" spellcheck="false">
+    </div>
+    <span class="save-state is-saved" id="save-state" data-tip="Saved to this browser">
+      <i data-icon="check-circle" data-size="14"></i><span>Saved</span>
+    </span>
+
+    <div class="ed-tools">
+      <button class="btn-icon btn-quiet mob-only" data-act="panels-left" type="button" data-tip="Furniture library" aria-label="Open library panel">
+        <i data-icon="menu" data-size="18"></i>
+      </button>
+      <button class="btn-icon btn-quiet mob-only" data-act="panels-right" type="button" data-tip="Inspector" aria-label="Open inspector panel">
+        <i data-icon="sliders" data-size="18"></i>
+      </button>
+      <span class="ed-divider mob-only"></span>
+      <button class="btn-icon btn-quiet" data-act="undo" type="button" data-tip="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <i data-icon="undo" data-size="18"></i>
+      </button>
+      <button class="btn-icon btn-quiet" data-act="redo" type="button" data-tip="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+        <i data-icon="redo" data-size="18"></i>
+      </button>
+      <span class="ed-divider hide-sm"></span>
+      <button class="btn-icon btn-quiet" data-act="zoom-out" type="button" data-tip="Zoom out" aria-label="Zoom out">
+        <i data-icon="zoom-out" data-size="18"></i>
+      </button>
+      <span class="zoom-display" id="zoom-level">100%</span>
+      <button class="btn-icon btn-quiet" data-act="zoom-in" type="button" data-tip="Zoom in" aria-label="Zoom in">
+        <i data-icon="zoom-in" data-size="18"></i>
+      </button>
+      <button class="btn-icon btn-quiet" data-act="fit" type="button" data-tip="Fit to screen (Ctrl+0)" aria-label="Fit to screen">
+        <i data-icon="maximize" data-size="18"></i>
+      </button>
+      <button class="btn-icon btn-soft" data-act="grid" type="button" data-tip="Hide grid (G)" aria-pressed="true" aria-label="Toggle grid">
+        <i data-icon="grid" data-size="18"></i>
+      </button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="ed-actions">
+      <button class="btn btn-ghost btn-sm" data-act="compare" type="button">
+        <i data-icon="eye" data-size="16"></i><span>Compare</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" data-act="print" type="button">
+        <i data-icon="printer" data-size="16"></i><span>Print</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" data-act="export" type="button">
+        <i data-icon="image" data-size="16"></i><span>Export</span>
+      </button>
+      <button class="btn btn-soft btn-sm" data-act="save" type="button">
+        <i data-icon="save" data-size="16"></i><span>Save</span>
+      </button>
+      <button class="btn btn-primary btn-sm" data-act="preview" type="button">
+        <i data-icon="eye" data-size="16"></i><span>Preview</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== Middle row ===================== -->
+  <div class="ed-mid">
+    <!-- ---------- Left sidebar ---------- -->
+    <aside class="ed-left" id="ed-left" aria-label="Design tools">
+      <div class="ed-tabs" id="ed-tabs" role="tablist">
+        <button class="ed-tab is-active" data-tab="furniture" type="button" role="tab" data-tip="Furniture" aria-label="Furniture">
+          <i data-icon="sofa" data-size="18"></i><span>Furniture</span>
+        </button>
+        <button class="ed-tab" data-tab="decor" type="button" role="tab" data-tip="Decorations" aria-label="Decorations">
+          <i data-icon="sparkles" data-size="18"></i><span>Decor</span>
+        </button>
+        <button class="ed-tab" data-tab="walls" type="button" role="tab" data-tip="Walls &amp; floors" aria-label="Walls and floors">
+          <i data-icon="wall" data-size="18"></i><span>Walls</span>
+        </button>
+        <button class="ed-tab" data-tab="room" type="button" role="tab" data-tip="Room settings" aria-label="Room settings">
+          <i data-icon="settings" data-size="18"></i><span>Room</span>
+        </button>
+        <button class="ed-tab" data-tab="templates" type="button" role="tab" data-tip="Templates" aria-label="Templates">
+          <i data-icon="template" data-size="18"></i><span>Layouts</span>
+        </button>
+      </div>
+
+      <div class="ed-panels" id="ed-panels">
+        <!-- Furniture -->
+        <section class="ed-panel" data-panel="furniture">
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="sofa" data-size="15"></i><span>Furniture library</span></p>
+            <div class="chip-row scroll-x" id="lib-cats"></div>
+          </div>
+          <div class="panel-block">
+            <div class="lib-grid" id="lib-grid"></div>
+            <p class="tiny muted" style="margin:0">Drag an item onto the canvas, or click it to drop it in the centre.</p>
+          </div>
+        </section>
+
+        <!-- Decorations -->
+        <section class="ed-panel" data-panel="decor" hidden>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="sparkles" data-size="15"></i><span>Decorations</span></p>
+            <div class="lib-grid" id="decor-grid"></div>
+            <p class="tiny muted" style="margin:0">Rugs, plants, art and mirrors finish a room. Layer them under or over furniture.</p>
+          </div>
+        </section>
+
+        <!-- Walls & floors -->
+        <section class="ed-panel" data-panel="walls" hidden>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="wall" data-size="15"></i><span>Wall colour</span></p>
+            <div class="swatches" id="wall-swatches"></div>
+            <label class="color-input">
+              <input type="color" id="wall-color-input" value="#26312B" aria-label="Custom wall colour">
+              <span>Custom wall colour</span>
+            </label>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="wall" data-size="15"></i><span>Wall texture</span></p>
+            <div class="pattern-grid" id="texture-grid"></div>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="floor" data-size="15"></i><span>Floor colour</span></p>
+            <div class="swatches" id="floor-swatches"></div>
+            <label class="color-input">
+              <input type="color" id="floor-color-input" value="#8A6A4F" aria-label="Custom floor colour">
+              <span>Custom floor colour</span>
+            </label>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="grid" data-size="15"></i><span>Floor pattern</span></p>
+            <div class="pattern-grid" id="pattern-grid"></div>
+          </div>
+        </section>
+
+        <!-- Room settings -->
+        <section class="ed-panel" data-panel="room" hidden>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="settings" data-size="15"></i><span>Room settings</span></p>
+            <div class="field">
+              <label class="label" for="room-name">Room name</label>
+              <input class="input" id="room-name" type="text" maxlength="60" value="New Room">
+            </div>
+            <div class="grid-2c">
+              <div class="field">
+                <label class="label" for="room-width">Width (cm)</label>
+                <input class="input" id="room-width" type="number" min="120" max="1400" step="10" value="480">
+              </div>
+              <div class="field">
+                <label class="label" for="room-height">Height (cm)</label>
+                <input class="input" id="room-height" type="number" min="120" max="1400" step="10" value="420">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="room-shape">Room shape</label>
+              <select class="select" id="room-shape">
+                <option value="rectangular">Rectangular</option>
+                <option value="square">Square</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="grid" data-size="15"></i><span>Canvas</span></p>
+            <label class="switch">
+              <input type="checkbox" id="grid-toggle" checked>
+              <span class="switch-track"></span><span>Show grid</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="snap-toggle" checked>
+              <span class="switch-track"></span><span>Snap to 5 cm grid</span>
+            </label>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="target" data-size="15"></i><span>Room stats</span></p>
+            <div class="stat-mini">
+              <div><b id="stat-items">0</b><span>Objects</span></div>
+              <div><b id="stat-area">0.0 m²</b><span>Floor area</span></div>
+              <div><b id="stat-cats">0</b><span>Categories</span></div>
+              <div><b id="stat-dim">0×0</b><span>Size (cm)</span></div>
+            </div>
+          </div>
+          <div class="panel-block">
+            <button class="btn btn-danger btn-block" id="clear-room" type="button">
+              <i data-icon="trash" data-size="16"></i><span>Clear room</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Templates -->
+        <section class="ed-panel" data-panel="templates" hidden>
+          <div class="panel-block">
+            <p class="panel-title"><i data-icon="template" data-size="15"></i><span>Start from a layout</span></p>
+            <p class="tiny muted" style="margin:0">Loading a template replaces the current room. Undo it any time with Ctrl+Z.</p>
+            <div class="tpl-list" id="tpl-list"></div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- ---------- Centre canvas ---------- -->
+    <main class="ed-canvas-wrap" id="ed-canvas-wrap" aria-label="Design canvas">
+      <svg id="room-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-label="Room layout canvas"></svg>
+
+      <div class="canvas-ruler ruler-x" id="ruler-x" aria-hidden="true"></div>
+      <div class="canvas-ruler ruler-y" id="ruler-y" aria-hidden="true"></div>
+      <span class="ruler-corner" aria-hidden="true">cm</span>
+
+      <div class="canvas-hint" id="canvas-hint">
+        <span class="icon"><i data-icon="move" data-size="34" data-class="icon"></i></span>
+        <strong>Start designing</strong>
+        <span>Pick a piece from the left, or drag furniture straight onto the room. Everything saves automatically to this browser.</span>
+      </div>
+
+      <div class="canvas-hud" aria-hidden="true">
+        <span class="hud-item"><i data-icon="move" data-size="13"></i>Drag to move</span>
+        <span class="hud-sep opt"></span>
+        <span class="hud-item opt"><i data-icon="zoom-in" data-size="13"></i>Scroll to zoom</span>
+        <span class="hud-sep opt"></span>
+        <span class="hud-item opt"><i data-icon="keyboard" data-size="13"></i>Space to pan</span>
+      </div>
+
+      <div class="sel-actions" id="sel-actions" role="toolbar" aria-label="Selected item actions" hidden>
+        <button class="btn-icon btn-quiet" data-sel="dup" type="button" data-tip="Duplicate (Ctrl+D)" aria-label="Duplicate">
+          <i data-icon="copy" data-size="16"></i></button>
+        <button class="btn-icon btn-quiet" data-sel="rot" type="button" data-tip="Rotate 90°" aria-label="Rotate 90 degrees">
+          <i data-icon="rotate" data-size="16"></i></button>
+        <button class="btn-icon btn-quiet" data-sel="front" type="button" data-tip="Bring forward" aria-label="Bring forward">
+          <i data-icon="chevron-up" data-size="16"></i></button>
+        <button class="btn-icon btn-quiet" data-sel="back" type="button" data-tip="Send backward" aria-label="Send backward">
+          <i data-icon="chevron-down" data-size="16"></i></button>
+        <span class="ed-divider"></span>
+        <button class="btn-icon btn-danger" data-sel="del" type="button" data-tip="Delete (Del)" aria-label="Delete">
+          <i data-icon="trash" data-size="16"></i></button>
+      </div>
+    </main>
+
+    <!-- ---------- Right sidebar — inspector ---------- -->
+    <aside class="ed-right" id="ed-right" aria-label="Inspector">
+      <div class="insp-head" id="insp-head" hidden></div>
+      <div class="insp-empty" id="insp-empty">
+        <span class="icon"><i data-icon="sliders" data-size="30" data-class="icon"></i></span>
+        <strong>Nothing selected</strong>
+        <p>Select an item on the canvas to edit its size, rotation, colour and layer order here.</p>
+      </div>
+      <div class="insp-body" id="insp-body" hidden></div>
+    </aside>
+  </div>
+
+  <!-- ===================== Status bar ===================== -->
+  <footer class="ed-status" aria-label="Design status">
+    <span class="st-item"><i data-icon="info" data-size="13"></i><span id="stat-status">Your room is empty — add a piece to begin.</span></span>
+    <span class="right">
+      <span class="st-item opt"><i data-icon="grid" data-size="13"></i>5 cm grid</span>
+      <span class="sep opt"></span>
+      <span class="st-item opt"><kbd class="kbd">Ctrl</kbd>+<kbd class="kbd">Z</kbd> undo</span>
+      <span class="sep opt"></span>
+      <span class="st-item opt"><kbd class="kbd">Del</kbd> remove</span>
+      <span class="sep"></span>
+      <span class="st-item"><i data-icon="save" data-size="13"></i>Saved locally</span>
+    </span>
+  </footer>
+</div>
+
+<!-- ===================== Preview controls ===================== -->
+<div class="preview-bar" role="toolbar" aria-label="Preview controls">
+  <span class="pb-label">Preview</span>
+  <button class="btn btn-ghost btn-sm" data-act="print" type="button">
+    <i data-icon="printer" data-size="16"></i><span>Print</span></button>
+  <button class="btn btn-ghost btn-sm" data-act="export" type="button">
+    <i data-icon="image" data-size="16"></i><span>Export PNG</span></button>
+  <button class="btn btn-primary btn-sm" data-act="preview-exit" type="button">
+    <i data-icon="x" data-size="16"></i><span>Exit preview</span></button>
+</div>
+
+<div class="scrim" id="ed-scrim"></div>
+
+<script src="js/components.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

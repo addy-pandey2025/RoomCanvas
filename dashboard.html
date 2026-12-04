@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · RoomCanvas</title>
+<meta name="description" content="Your RoomCanvas workspace — manage saved room designs, start from templates and tune your defaults.">
+<meta name="theme-color" content="#101312">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/global.css">
+<link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+<a class="skip-link" href="#view-overview">Skip to content</a>
+
+<div class="app">
+  <!-- ===================== Sidebar ===================== -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="index.html" aria-label="RoomCanvas home">
+      <span class="brand-mark"><i data-icon="frame" data-size="20"></i></span>
+      <span class="brand-text">
+        <span class="brand-name">RoomCanvas</span>
+        <span class="brand-sub">Space Designer</span>
+      </span>
+    </a>
+
+    <p class="side-label">Workspace</p>
+    <nav class="side-nav" aria-label="Views">
+      <button class="side-link is-active" data-view="overview" type="button">
+        <i data-icon="dashboard" data-size="18"></i><span>Dashboard</span>
+      </button>
+      <button class="side-link" data-view="projects" type="button">
+        <i data-icon="folder" data-size="18"></i><span>My Projects</span>
+        <span class="side-count" id="count-projects">0</span>
+      </button>
+      <button class="side-link" data-view="create" type="button">
+        <i data-icon="plus" data-size="18"></i><span>Create New</span>
+      </button>
+    </nav>
+
+    <p class="side-label">Discover</p>
+    <nav class="side-nav" aria-label="Discover">
+      <button class="side-link" data-view="templates" type="button">
+        <i data-icon="template" data-size="18"></i><span>Templates</span>
+      </button>
+      <button class="side-link" data-view="inspiration" type="button">
+        <i data-icon="bulb" data-size="18"></i><span>Inspiration</span>
+      </button>
+      <button class="side-link" data-view="settings" type="button">
+        <i data-icon="settings" data-size="18"></i><span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-card">
+        <strong>Start something new</strong>
+        <p>Set a room up once, then arrange every piece in the studio.</p>
+        <button class="btn btn-primary btn-sm btn-block" data-goto="create" type="button">
+          <i data-icon="wand" data-size="16"></i><span>New design</span>
+        </button>
+      </div>
+      <div class="side-user">
+        <span class="avatar">RC</span>
+        <span><strong>Local workspace</strong><span>Saved in this browser</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== Main ===================== -->
+  <div class="app-main">
+    <header class="topbar">
+      <button class="burger" data-nav-toggle type="button" aria-label="Open navigation">
+        <i data-icon="menu" data-size="20"></i>
+      </button>
+      <div class="topbar-title">
+        <h1 id="view-title">Dashboard</h1>
+        <p id="view-sub">A quick look at everything you have designed.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button" data-tip="Light theme" aria-label="Switch to light theme">
+          <i data-icon="moon" data-size="18" data-class="icon-moon"></i>
+          <i data-icon="sun" data-size="18" data-class="icon-sun"></i>
+        </button>
+        <a class="btn btn-ghost btn-sm topbar-home" href="index.html"><i data-icon="home" data-size="16"></i><span>Home</span></a>
+        <button class="btn btn-primary btn-sm" id="topbar-new" type="button">
+          <i data-icon="plus" data-size="16"></i><span>New design</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ========== Overview ========== -->
+      <section class="view" data-view="overview" id="view-overview">
+        <div class="section-row">
+          <div>
+            <h2 id="ov-greeting">Welcome back — ready to design?</h2>
+            <p id="ov-sub">Loading your workspace…</p>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="ov-stats"></div>
+
+        <div>
+          <div class="section-row">
+            <div>
+              <h2>Recent designs</h2>
+              <p>Jump straight back into what you were working on.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-goto="projects" type="button">
+              <i data-icon="folder" data-size="16"></i><span>View all</span>
+            </button>
+          </div>
+          <div class="project-grid" id="ov-recent" style="margin-top:16px"></div>
+          <div class="empty" id="ov-recent-empty" hidden style="margin-top:16px">
+            <span class="empty-icon"><i data-icon="frame" data-size="26"></i></span>
+            <h4>No designs yet</h4>
+            <p>Start from a furnished template or build a room from scratch — it only takes a minute.</p>
+            <button class="btn btn-primary btn-sm" data-goto="create" type="button">
+              <i data-icon="plus" data-size="16"></i><span>Create a design</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-row">
+            <div>
+              <h2>Quick start</h2>
+              <p>The fastest ways into your next room.</p>
+            </div>
+          </div>
+          <div class="quick-grid" id="ov-quick" style="margin-top:16px"></div>
+        </div>
+
+        <div>
+          <div class="section-row">
+            <div>
+              <h2>Recent activity</h2>
+              <p>Everything you have created, renamed or exported.</p>
+            </div>
+          </div>
+          <div class="activity" id="ov-activity" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- ========== Projects ========== -->
+      <section class="view" data-view="projects" hidden>
+        <div class="section-row">
+          <div>
+            <h2>My Projects</h2>
+            <p id="proj-count-label">0 designs</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="proj-new" type="button">
+            <i data-icon="plus" data-size="16"></i><span>New design</span>
+          </button>
+        </div>
+
+        <div class="filters">
+          <label class="search-wrap">
+            <i data-icon="search" data-size="17"></i>
+            <input class="input" id="proj-search" type="search" placeholder="Search designs by name…" aria-label="Search designs">
+          </label>
+          <label class="sr-only" for="proj-sort">Sort designs</label>
+          <select class="select" id="proj-sort" aria-label="Sort designs">
+            <option value="updated">Recently updated</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="objects">Most objects</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+
+        <div class="project-grid" id="proj-grid"></div>
+        <div class="empty" id="proj-empty" hidden>
+          <span class="empty-icon"><i data-icon="folder" data-size="26"></i></span>
+          <h4>No designs yet</h4>
+          <p>Create your first room, or start from one of the furnished templates.</p>
+          <button class="btn btn-primary btn-sm" data-empty-cta type="button">
+            <i data-icon="plus" data-size="16"></i><span>Create a design</span>
+          </button>
+        </div>
+      </section>
+      <!-- ========== Create New ========== -->
+      <section class="view" data-view="create" hidden>
+        <div class="section-row">
+          <div>
+            <h2>Create New Design</h2>
+            <p>Set the room up once, then arrange every piece in the studio.</p>
+          </div>
+        </div>
+
+        <div class="create-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Room details</h3>
+              <p class="card-sub">These dimensions become your starting canvas in the studio.</p>
+            </div>
+            <div class="stack mt-2">
+              <div class="field">
+                <label class="label" for="cr-name">Design name</label>
+                <input class="input" id="cr-name" type="text" maxlength="60" value="New Room" placeholder="e.g. Living Room Refresh">
+              </div>
+
+              <div>
+                <p class="label" style="margin-bottom:9px">Start from a preset</p>
+                <div class="chip-row" id="cr-presets"></div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label class="label" for="cr-width">Width (cm)</label>
+                  <input class="input" id="cr-width" type="number" min="120" max="1400" step="10" value="480">
+                </div>
+                <div class="field">
+                  <label class="label" for="cr-height">Height (cm)</label>
+                  <input class="input" id="cr-height" type="number" min="120" max="1400" step="10" value="420">
+                </div>
+                <div class="field">
+                  <label class="label" for="cr-shape">Room shape</label>
+                  <select class="select" id="cr-shape">
+                    <option value="rectangular">Rectangular</option>
+                    <option value="square">Square</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="cr-pattern">Floor pattern</label>
+                  <select class="select" id="cr-pattern">
+                    <option value="solid">Solid</option>
+                    <option value="wood">Wooden planks</option>
+                    <option value="oak">Light oak</option>
+                    <option value="walnut">Dark walnut</option>
+                    <option value="marble">Marble</option>
+                    <option value="concrete">Concrete</option>
+                    <option value="tiles">Tiles</option>
+                    <option value="herringbone">Herringbone</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="cr-texture">Wall texture</label>
+                  <select class="select" id="cr-texture">
+                    <option value="solid">Solid</option>
+                    <option value="gradient">Gradient</option>
+                    <option value="plaster">Plaster</option>
+                    <option value="panel">Panelled</option>
+                    <option value="brick">Brick</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="cr-wall">Wall colour</label>
+                  <label class="color-input">
+                    <input type="color" id="cr-wall" value="#26312B">
+                    <span>Pick a wall tone</span>
+                  </label>
+                </div>
+                <div class="field">
+                  <label class="label" for="cr-floor">Floor colour</label>
+                  <label class="color-input">
+                    <input type="color" id="cr-floor" value="#8A6A4F">
+                    <span>Pick a floor tone</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" id="cr-grid" checked>
+                <span class="switch-track"></span><span>Show the measurement grid</span>
+              </label>
+
+              <div class="row wrap" style="gap:10px;margin-top:6px">
+                <button class="btn btn-primary" id="cr-submit" type="button">
+                  <i data-icon="wand" data-size="17"></i><span>Create &amp; open studio</span>
+                </button>
+                <button class="btn btn-ghost" id="cr-blank" type="button">
+                  <i data-icon="square" data-size="17"></i><span>Create blank room</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-sticky">
+            <div class="mini-preview" id="cr-preview"></div>
+            <div class="card card-pad-sm">
+              <div class="row-between">
+                <strong style="font-size:.86rem">Room footprint</strong>
+                <span class="badge badge-accent" id="cr-preview-meta">480 × 420 cm</span>
+              </div>
+              <p class="tiny muted" style="margin:10px 0 0">This is the empty canvas you will start with. Furniture, decor and colours are all added inside the studio.</p>
+            </div>
+            <div class="card card-pad-sm">
+              <p class="tiny muted" style="margin:0">
+                <i data-icon="info" data-size="13"></i>
+                Designs are stored in this browser only — nothing is uploaded anywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Templates ========== -->
+      <section class="view" data-view="templates" hidden>
+        <div class="section-row">
+          <div>
+            <h2>Templates</h2>
+            <p>Fully furnished starting points — every object is editable once loaded.</p>
+          </div>
+        </div>
+        <div class="chip-row" id="tpl-tags"></div>
+        <div class="tpl-grid" id="tpl-grid"></div>
+      </section>
+
+      <!-- ========== Inspiration ========== -->
+      <section class="view" data-view="inspiration" hidden>
+        <div class="section-row">
+          <div>
+            <h2>Inspiration</h2>
+            <p>Illustrated room scenes and colour stories to spark your next design.</p>
+          </div>
+        </div>
+        <div class="tpl-grid" id="insp-scenes"></div>
+
+        <div>
+          <div class="section-row">
+            <div>
+              <h2>Colour stories</h2>
+              <p>Pick a palette to pre-fill a new room, then refine it in the studio.</p>
+            </div>
+          </div>
+          <div class="grid grid-3" id="insp-palettes" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- ========== Settings ========== -->
+      <section class="view" data-view="settings" hidden>
+        <div class="section-row">
+          <div>
+            <h2>Settings</h2>
+            <p>Preferences, defaults and the data stored on this device.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Defaults for new rooms</h3>
+              <p class="card-sub">Applied whenever you start a fresh design.</p>
+            </div>
+            <div>
+              <div class="set-row">
+                <div>
+                  <strong>Default size</strong>
+                  <p>The canvas size used for new rooms, in centimetres.</p>
+                </div>
+                <div class="set-ctl row" style="gap:8px">
+                  <input class="input" id="set-width" type="number" min="120" max="1400" step="10" style="width:96px" aria-label="Default width">
+                  <span class="muted">×</span>
+                  <input class="input" id="set-height" type="number" min="120" max="1400" step="10" style="width:96px" aria-label="Default height">
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div>
+                  <strong>Default shape</strong>
+                  <p>Rectangular rooms keep a separate width and height.</p>
+                </div>
+                <div class="set-ctl">
+                  <select class="select" id="set-shape" style="min-width:150px" aria-label="Default shape">
+                    <option value="rectangular">Rectangular</option>
+                    <option value="square">Square</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div>
+                  <strong>Default wall colour</strong>
+                  <p>Used for the walls of every new room.</p>
+                </div>
+                <div class="set-ctl">
+                  <label class="color-input">
+                    <input type="color" id="set-wall" value="#26312B">
+                    <span>Wall</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div>
+                  <strong>Default floor colour</strong>
+                  <p>The base tone under the floor pattern.</p>
+                </div>
+                <div class="set-ctl">
+                  <label class="color-input">
+                    <input type="color" id="set-floor" value="#8A6A4F">
+                    <span>Floor</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div>
+                  <strong>Show the grid</strong>
+                  <p>Display the measurement grid when a room opens.</p>
+                </div>
+                <div class="set-ctl">
+                  <label class="switch">
+                    <input type="checkbox" id="set-grid" checked>
+                    <span class="switch-track"></span><span class="sr-only">Show grid</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div>
+                  <strong>Snap to grid</strong>
+                  <p>Nudge furniture to the nearest 5 cm while dragging.</p>
+                </div>
+                <div class="set-ctl">
+                  <label class="switch">
+                    <input type="checkbox" id="set-snap" checked>
+                    <span class="switch-track"></span><span class="sr-only">Snap to grid</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card card-pad-sm">
+              <div class="row-between">
+                <div>
+                  <strong style="font-size:.9rem">Appearance</strong>
+                  <p class="tiny muted" style="margin:3px 0 0">RoomCanvas opens in the dark theme by default.</p>
+                </div>
+                <button class="btn btn-soft btn-sm" id="set-theme" type="button">
+                  <i data-icon="moon" data-size="16"></i><span id="set-theme-label">Dark theme</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card card-pad-sm">
+              <strong style="font-size:.9rem">Local storage</strong>
+              <div class="progress" style="margin:12px 0 8px">
+                <span id="set-usage-bar" style="width:0%"></span>
+              </div>
+              <p class="tiny muted" id="set-usage-text" style="margin:0 0 6px">Calculating…</p>
+              <p class="tiny muted" id="set-storage-note" style="margin:0"></p>
+            </div>
+
+            <div class="card card-pad-sm">
+              <strong style="font-size:.9rem">Backup &amp; restore</strong>
+              <p class="tiny muted" style="margin:6px 0 12px">Download a JSON copy of every design, or import one back.</p>
+              <div class="row wrap" style="gap:8px">
+                <button class="btn btn-soft btn-sm" id="set-export" type="button">
+                  <i data-icon="download" data-size="16"></i><span>Export backup</span>
+                </button>
+                <button class="btn btn-ghost btn-sm" id="set-import" type="button">
+                  <i data-icon="upload" data-size="16"></i><span>Import backup</span>
+                </button>
+                <input type="file" id="set-import-file" accept="application/json,.json" hidden>
+              </div>
+            </div>
+
+            <div class="card card-pad-sm">
+              <strong style="font-size:.9rem">Danger zone</strong>
+              <p class="tiny muted" style="margin:6px 0 12px">These actions affect everything saved in this browser.</p>
+              <div class="row wrap" style="gap:8px">
+                <button class="btn btn-ghost btn-sm" id="set-reseed" type="button">
+                  <i data-icon="sparkles" data-size="16"></i><span>Add sample designs</span>
+                </button>
+                <button class="btn btn-danger btn-sm" id="set-clear" type="button">
+                  <i data-icon="trash" data-size="16"></i><span>Erase all data</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="app-scrim"></div>
+
+<script src="js/components.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
